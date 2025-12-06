@@ -16,7 +16,7 @@ import com.example.wschools.service.ContactService;
 import com.example.wschools.service.EmailService;
 import com.example.wschools.service.OtpService;
 
-@CrossOrigin(origins = "http://127.0.0.1:5502") // allow your Live Server
+@CrossOrigin(origins = "*", allowedHeaders = "*")
 @RestController
 @RequestMapping("/api")
 public class HomeController {
