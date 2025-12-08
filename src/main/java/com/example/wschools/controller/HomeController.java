@@ -13,8 +13,9 @@ import org.springframework.web.bind.annotation.*;
 
 import com.example.wschools.entity.Contact;
 import com.example.wschools.service.ContactService;
-import com.example.wschools.service.EmailService;
 import com.example.wschools.service.OtpService;
+import com.example.wschools.service.SendGridService;
+
 
 @CrossOrigin(origins = "*", allowedHeaders = "*")
 @RestController
@@ -25,7 +26,7 @@ public class HomeController {
     private ContactService contactService;
     
     @Autowired
-    private EmailService emailService;
+    private SendGridService sendGridService;
     
     @Autowired
     private OtpService otpService;
@@ -42,19 +43,19 @@ public class HomeController {
     public ResponseEntity<String> sendOtp(@RequestParam("email") String email) {
         Random random = new Random();
         int otp = 1000 + random.nextInt(9000);
-
-        String subject = "Verify Email";
+        System.out.println(otp);
+        String subject = "Verify Email for WSCHOOLS";
         String message = "" + "<div style='border:1px solid #e2e2e2; padding:20px'>" + "<h1>" + "OTP IS: " + "<b>" + otp
 				+ "</b>" + "</h1>" + "</div>";
 
-        boolean sent = emailService.sendEmailWithHtml(email, subject, message);
-
+        boolean sent = sendGridService.sendHtmlEmail(email, subject, message);
         if (sent) {
             otpService.storeOtp(email, otp);
             return ResponseEntity.ok("OTP sent to " + email);
-        } else {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Failed to send OTP");
         }
+
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body("Failed to send OTP");
     }
     
 
@@ -84,7 +85,7 @@ public class HomeController {
     @PostMapping("/notify-admin")
     public ResponseEntity<String> notifyAdmin(@RequestBody Contact data) {
 
-        String subject = "New Contact Form Submission";
+        String subject = "New Contact Form Submission on WSCHOOLS";
 
         String msg = "<div style='font-family: Arial, sans-serif; "
                 + "border:1px solid #ddd; padding:18px; border-radius:8px; "
@@ -112,8 +113,7 @@ public class HomeController {
                 + "<p style='font-size:14px; color:#555;'>This email was sent automatically from the Contact Form on your website.</p>"
 
                 + "</div>";
-
-        emailService.sendEmailWithHtml("Vaibhavjainlearn@gmail.com", subject, msg);
+        sendGridService.sendHtmlEmail("wschoolsofficials@gmail.com", subject, msg);
         return ResponseEntity.ok("Admin notified");
     }
 
