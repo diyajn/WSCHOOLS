@@ -14,7 +14,8 @@ import com.sendgrid.helpers.mail.objects.Email;
 @Service
 public class SendGridService {
 
-    @Value("${sendgrid.api.key}")
+
+    @Value("${SENDGRID_API_KEY}")
     private String sendGridKey;
 
     public boolean sendHtmlEmail(String to, String subject, String htmlContent) {
