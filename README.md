@@ -39,13 +39,13 @@ It handles form submissions, email verification, and data storage securely and r
 
 ## 🔗 API Endpoints
 
-| Method | Endpoint                  | Description                        |
-|--------|---------------------------|------------------------------------|
-| POST   | /api/contact/submit       | Save contact form data             |
-| GET    | /api/contact/send-otp     | Send OTP to user email via SendGrid|
-| POST   | /api/contact/verify-otp   | Verify OTP entered by user         |
-| POST   | /api/contact/notify-admin | Notify admin via email             |
-| GET    | /api/contact/enquiries    | Fetch all stored enquiries         |
+| Method | Endpoint          | Description                        |
+|--------|-------------------|------------------------------------|
+| POST   | /api/contact      | Save contact form data             |
+| GET    | /api/send-otp     | Send OTP to user email via SendGrid|
+| POST   | /api/verify-otp   | Verify OTP entered by user         |
+| POST   | /api/notify-admin | Notify admin via email             |
+| GET    | /api/enquiries    | Fetch all stored enquiries         |
 
 ---
 
